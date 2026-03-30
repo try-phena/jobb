@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClickWork - Find Your Dream Job</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="confetti-canvas"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+        display: none;
+      "
+    ></canvas>
+
+    <button id="scroll-top-btn" onclick="scrollToTop()" title="Back to top">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <div id="notif-bell" class="notif-bell hidden" onclick="toggleNotifPanel()">
+      <i class="ri-notification-3-line"></i>
+      <span class="notif-count" id="notif-count">0</span>
+    </div>
+    <div id="notif-panel" class="notif-panel hidden">
+      <div class="notif-header">
+        <h4>Notifications</h4>
+        <button onclick="toggleNotifPanel()">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+
+    <div id="main-site">
+      <nav>
+        <div class="nav_header">
+          <div class="nav_logo">
+            <a href="#" class="logo">
+              <img src="Logo.png" alt="ClickWork Logo" class="nav-logo-img" />
+              <span class="logo-text">Click<span>Work</span></span>
+            </a>
+          </div>
+          <div class="nav_menu_btn" id="menu-btn">
+            <i class="ri-menu-line"></i>
+          </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#job">Jobs</a></li>
+          <li><a href="#service">Services</a></li>
+          <li><a href="#client">Clients</a></li>
+          <li>
+            <button
+              class="dark-mode-toggle"
+              onclick="toggleDarkMode()"
+              title="Toggle Dark Mode"
+            >
+              <i class="ri-moon-line"></i>
+              <i class="ri-sun-line"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <header class="section_container header_container" id="home">
+        <img src="assets/google.jpg" alt="google" />
+        <img src="assets/x.jpg" alt="x" />
+        <img src="assets/amazon1.jpg" alt="amazon" />
+        <img src="assets/instagram.jpg" alt="instagram" />
+        <img src="assets/microsoft.jpg" alt="microsoft" />
+        <img src="assets/linkedin.jpg" alt="linkedin" />
+        <img src="assets/figma.jpg" alt="figma" />
+
+        <h2>
+          <img src="assets/bag.jpg" alt="" />
+          <i>Building skills, Creating impact</i>
+        </h2>
+        <h1>Search, Apply &<br />Work At Your <span>Desired Place</span></h1>
+        <p>
+          Connecting you to jobs, part-time jobs and career paths — find
+          everything in one place.
+        </p>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num" data-target="12000">0</span>+
+            <span class="stat-label">Active Jobs</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="4800">0</span>+
+            <span class="stat-label">Companies</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="98">0</span>%
+            <span class="stat-label">Success Rate</span>
+          </div>
+        </div>
+
+        <div class="header_btns">
+          <button class="btn" onclick="openModal('register-modal')">
+            <i class="ri-user-add-line"></i> Register
+          </button>
+          <a href="#">
+            <span><i class="ri-play-mini-fill"></i></span>
+            How it works?
+          </a>
+        </div>
+      </header>
+
+      <section class="steps" id="about">
+        <div class="section_container steps_container">
+          <h2 class="section_header">Get hired in 4 <span>Easy Steps</span></h2>
+          <p class="section_description">
+            Follow our simple, step-by-step guide to quickly land your desired
+            job.
+          </p>
+          <div class="steps_grid">
+            <div class="steps_card">
+              <span><i class="ri-user-fill"></i></span>
+              <h4>Create an Account</h4>
+              <p>
+                Sign up with just a few clicks to unlock exclusive job
+                opportunities. It's easy and completely free.
+              </p>
+            </div>
+            <div class="steps_card">
+              <span><i class="ri-search-fill"></i></span>
+              <h4>Search Jobs</h4>
+              <p>
+                Explore a job database designed to match your skills. Our
+                filters make finding the right job simple.
+              </p>
+            </div>
+            <div class="steps_card">
+              <span><i class="ri-file-paper-fill"></i></span>
+              <h4>Upload CV / Application Letter</h4>
+              <p>
+                Showcase your profile, access global job opportunities, and get
+                closer to landing your dream job.
+              </p>
+            </div>
+            <div class="steps_card">
+              <span><i class="ri-briefcase-fill"></i></span>
+              <h4>Get the Job</h4>
+              <p>
+                Browse opportunities tailored to your skills and career goals,
+                then take the next step toward your dream job.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_container explore_container">
+        <h2 class="section_header">
+          <span>Countless Career Opportunities To Choose From</span>
+        </h2>
+        <p class="section_description">
+          Discover the many careers you can choose from, with a career path
+          guide to help you pursue any career of your choice.
+        </p>
+        <div class="explore_grid">
+          <div class="explore_card" onclick="openBrowseWithFilter('Design')">
+            <span><i class="ri-pencil-ruler-2-fill"></i></span>
+            <h4>Design</h4>
+            <p>200+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Sales')">
+            <span><i class="ri-bar-chart-box-fill"></i></span>
+            <h4>Sales</h4>
+            <p>350+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Marketing')">
+            <span><i class="ri-megaphone-fill"></i></span>
+            <h4>Marketing</h4>
+            <p>500+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Finance')">
+            <span><i class="ri-wallet-3-fill"></i></span>
+            <h4>Finance</h4>
+            <p>150+ job openings</p>
+          </div>
+          <div
+            class="explore_card"
+            onclick="openBrowseWithFilter('Automobile')"
+          >
+            <span><i class="ri-car-fill"></i></span>
+            <h4>Automobile</h4>
+            <p>200+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Logistics')">
+            <span><i class="ri-truck-fill"></i></span>
+            <h4>Logistics / Delivery</h4>
+            <p>280+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Admin')">
+            <span><i class="ri-computer-fill"></i></span>
+            <h4>Admin</h4>
+            <p>230+ job openings</p>
+          </div>
+          <div class="explore_card" onclick="openBrowseWithFilter('Creative')">
+            <span><i class="ri-jewelry-line"></i></span>
+            <h4>Creative</h4>
+            <p>200+ job openings</p>
+          </div>
+        </div>
+        <div class="explore_btns">
+          <button class="btn" onclick="openPage('browse-jobs-page')">
+            View All Categories
+          </button>
+        </div>
+      </section>
+
+      <section class="section_container salary_container">
+        <h2 class="section_header">Average <span>Salary Insights</span></h2>
+        <p class="section_description">
+          Know your worth before you apply. See average salaries across top
+          industries.
+        </p>
+        <div class="salary_grid">
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Technology</span>
+              <span class="salary_range">$70k – $150k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="90%"
+              ></div>
+            </div>
+          </div>
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Design</span>
+              <span class="salary_range">$55k – $120k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="75%"
+              ></div>
+            </div>
+          </div>
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Finance</span>
+              <span class="salary_range">$60k – $130k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="80%"
+              ></div>
+            </div>
+          </div>
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Marketing</span>
+              <span class="salary_range">$45k – $95k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="60%"
+              ></div>
+            </div>
+          </div>
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Sales</span>
+              <span class="salary_range">$40k – $110k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="65%"
+              ></div>
+            </div>
+          </div>
+          <div class="salary_bar_card">
+            <div class="salary_info">
+              <span class="salary_role">Logistics</span>
+              <span class="salary_range">$35k – $90k</span>
+            </div>
+            <div class="salary_bar_bg">
+              <div
+                class="salary_bar_fill"
+                style="width: 0"
+                data-width="52%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_container job_container" id="job">
+        <h2 class="section_header"><span>Latest & Top</span> Job Openings</h2>
+        <p class="section_description">
+          Discover exciting new opportunities and high-demand positions
+          available now in top industries and companies.
+        </p>
+        <div class="job_grid">
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/figma.jpg" alt="job" />
+              <div>
+                <h5>Figma</h5>
+                <h6><i class="ri-map-pin-line"></i> USA</h6>
+              </div>
+              <span class="job-posted-badge">2 days ago</span>
+            </div>
+            <h4>Senior Product Engineer</h4>
+            <p>
+              Lead the development of innovative product solutions, identify
+              risks, troubleshoot complex issues, and deliver timely solutions.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">React</span>
+              <span class="job-tag">TypeScript</span>
+              <span class="job-tag">Node.js</span>
+            </div>
+            <div class="job_card_footer">
+              <span>12 positions</span><span>Full Time</span
+              ><span>$145,000/Year</span>
+            </div>
+          </div>
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/linkedin.jpg" alt="job" />
+              <div>
+                <h5>LinkedIn</h5>
+                <h6><i class="ri-map-pin-line"></i> Germany</h6>
+              </div>
+              <span class="job-posted-badge">1 week ago</span>
+            </div>
+            <h4>Digital Marketing Specialist</h4>
+            <p>
+              Develop and execute digital campaigns, manage SEO strategies, and
+              analyze performance metrics to improve engagement.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">SEO</span>
+              <span class="job-tag">Google Ads</span>
+              <span class="job-tag">Analytics</span>
+            </div>
+            <div class="job_card_footer">
+              <span>5 positions</span><span>Part Time</span
+              ><span>$60,000/Year</span>
+            </div>
+          </div>
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/amazon1.jpg" alt="job" />
+              <div>
+                <h5>Amazon</h5>
+                <h6><i class="ri-map-pin-line"></i> Dubai</h6>
+              </div>
+              <span class="job-posted-badge">3 days ago</span>
+            </div>
+            <h4>Product Manager</h4>
+            <p>
+              Analyze product performance metrics and translate business needs
+              into detailed product requirements and user stories.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">Agile</span>
+              <span class="job-tag">Roadmapping</span>
+              <span class="job-tag">Analytics</span>
+            </div>
+            <div class="job_card_footer">
+              <span>8 positions</span><span>Full Time</span
+              ><span>$95,000/Year</span>
+            </div>
+          </div>
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/microsoft.jpg" alt="job" />
+              <div>
+                <h5>Microsoft</h5>
+                <h6><i class="ri-map-pin-line"></i> USA</h6>
+              </div>
+              <span class="job-posted-badge">5 days ago</span>
+            </div>
+            <h4>Supply Chain Manager</h4>
+            <p>
+              Oversee procurement, logistics strategies, and supplier
+              negotiations to ensure operational efficiency.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">SAP</span>
+              <span class="job-tag">Procurement</span>
+              <span class="job-tag">Logistics</span>
+            </div>
+            <div class="job_card_footer">
+              <span>4 positions</span><span>Full Time</span
+              ><span>$110,000/Year</span>
+            </div>
+          </div>
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/google.jpg" alt="job" />
+              <div>
+                <h5>Google</h5>
+                <h6><i class="ri-map-pin-line"></i> Ghana</h6>
+              </div>
+              <span class="job-posted-badge">Today</span>
+            </div>
+            <h4>Full Stack Developer</h4>
+            <p>
+              Develop scalable web applications, maintain backend services, and
+              collaborate with design teams.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">Python</span>
+              <span class="job-tag">React</span>
+              <span class="job-tag">GCP</span>
+            </div>
+            <div class="job_card_footer">
+              <span>7 positions</span><span>Full Time</span
+              ><span>$100,000/Year</span>
+            </div>
+          </div>
+          <div class="job_card" onclick="openPage('browse-jobs-page')">
+            <div class="job_card_header">
+              <img src="assets/x.jpg" alt="job" />
+              <div>
+                <h5>X (Twitter)</h5>
+                <h6><i class="ri-map-pin-line"></i> USA</h6>
+              </div>
+              <span class="job-posted-badge">1 week ago</span>
+            </div>
+            <h4>Sales Manager</h4>
+            <p>
+              Oversee sales operations, mentor team members, and expand market
+              opportunities.
+            </p>
+            <div class="job_card_tags">
+              <span class="job-tag">CRM</span>
+              <span class="job-tag">B2B Sales</span>
+              <span class="job-tag">Leadership</span>
+            </div>
+            <div class="job_card_footer">
+              <span>2 positions</span><span>Part Time</span
+              ><span>$50,000/Year</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 2.5rem">
+          <button
+            class="btn btn-outline"
+            onclick="openPage('browse-jobs-page')"
+          >
+            View All Jobs <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="section_container offer_container" id="service">
+        <h2 class="section_header">What We <span>Offer</span></h2>
+        <p class="section_description">
+          Unlock powerful benefits designed to elevate your career, strengthen
+          your skills, and guide you toward lasting professional success.
+        </p>
+        <div class="offer_grid">
+          <div class="offer_card">
+            <img src="assets/offer3.jpg" alt="Job Recommendation" />
+            <div class="offer_details">
+              <span>01</span>
+              <div>
+                <h4>Job Recommendation</h4>
+                <p>
+                  Personalized job matches tailored to your skills and
+                  preferences
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="offer_card">
+            <img src="assets/offer1.jpg" alt="Create Portfolio" />
+            <div class="offer_details">
+              <span>02</span>
+              <div>
+                <h4>Create & Build Portfolio</h4>
+                <p>
+                  Showcase your expertise with professional portfolio design
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="offer_card">
+            <img src="assets/offer2.jpg" alt="Career Consultation" />
+            <div class="offer_details">
+              <span>03</span>
+              <div>
+                <h4>Career Consultation</h4>
+                <p>Receive expert advice to navigate your career path</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_container faq_container">
+        <h2 class="section_header">Frequently Asked <span>Questions</span></h2>
+        <p class="section_description">
+          Got questions? We've got answers to help you get started quickly.
+        </p>
+        <div class="faq_list">
+          <div class="faq_item">
+            <button class="faq_question" onclick="toggleFaq(this)">
+              <span>Is ClickWork free to use?</span>
+              <i class="ri-add-line"></i>
+            </button>
+            <div class="faq_answer">
+              <p>
+                Yes! ClickWork is completely free for job seekers. Create your
+                account, upload your CV, and start applying to thousands of jobs
+                at no cost.
+              </p>
+            </div>
+          </div>
+          <div class="faq_item">
+            <button class="faq_question" onclick="toggleFaq(this)">
+              <span>How does the career path feature work?</span>
+              <i class="ri-add-line"></i>
+            </button>
+            <div class="faq_answer">
+              <p>
+                After registering, our system analyzes your education, skills,
+                and preferences to generate a personalized career roadmap,
+                showing you the steps to reach your dream role.
+              </p>
+            </div>
+          </div>
+          <div class="faq_item">
+            <button class="faq_question" onclick="toggleFaq(this)">
+              <span>Can I apply for jobs without registering?</span>
+              <i class="ri-add-line"></i>
+            </button>
+            <div class="faq_answer">
+              <p>
+                You can browse all available jobs without an account, but you'll
+                need to register to apply. Registration takes less than 2
+                minutes!
+              </p>
+            </div>
+          </div>
+          <div class="faq_item">
+            <button class="faq_question" onclick="toggleFaq(this)">
+              <span>What file formats are accepted for CV uploads?</span>
+              <i class="ri-add-line"></i>
+            </button>
+            <div class="faq_answer">
+              <p>
+                We accept PDF, DOC, and DOCX formats up to 5MB in size. PDF is
+                recommended for the best formatting compatibility.
+              </p>
+            </div>
+          </div>
+          <div class="faq_item">
+            <button class="faq_question" onclick="toggleFaq(this)">
+              <span>Are the jobs listed verified and legitimate?</span>
+              <i class="ri-add-line"></i>
+            </button>
+            <div class="faq_answer">
+              <p>
+                Absolutely. All job listings on ClickWork are manually reviewed
+                and verified before going live. We partner directly with trusted
+                companies and recruiters.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_container client_container" id="client">
+        <h2 class="section_header">What Our <span>Clients Say</span></h2>
+        <p class="section_description">
+          Read Testimonials and Success Stories from Our Satisfied Job Seeking
+          Employers
+        </p>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="client_card">
+                <img src="assets/client1.jpg" alt="Chris Michaels" />
+                <p>
+                  The job recommendations were accurate, and the platform made
+                  my job search simple and effective.
+                </p>
+                <div class="client_ratings">
+                  <span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span>
+                </div>
+                <h4>Chris Michaels</h4>
+                <h5>Graphic Designer</h5>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client_card">
+                <img src="assets/client2.jpg" alt="Sarah Thompsons" />
+                <p>
+                  Professional, easy to use, and truly helpful. I landed
+                  interviews faster than expected.
+                </p>
+                <div class="client_ratings">
+                  <span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span>
+                </div>
+                <h4>Sarah Thompsons</h4>
+                <h5>Project Manager</h5>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client_card">
+                <img src="assets/client3.jpg" alt="Leyla Barkes-Woode" />
+                <p>
+                  From job recommendations to career advice, everything is
+                  thoughtfully designed. This is more than a job board — it's a
+                  career growth partner.
+                </p>
+                <div class="client_ratings">
+                  <span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span
+                  ><span><i class="ri-star-fill"></i></span>
+                </div>
+                <h4>Leyla Barkes-Woode</h4>
+                <h5>Business Analyst</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section_container newsletter_container">
+        <div class="newsletter_card">
+          <div class="newsletter_text">
+            <h3>Get Job Alerts <span>Straight to Your Inbox</span></h3>
+            <p>
+              Subscribe to receive the latest job listings tailored to your
+              skills and preferences — no spam, ever.
+            </p>
+          </div>
+          <div class="newsletter_form">
+            <input
+              type="email"
+              id="newsletter-email"
+              placeholder="Enter your email address..."
+            />
+            <button class="btn" onclick="subscribeNewsletter()">
+              Subscribe <i class="ri-send-plane-line"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="section_container footer_container">
+          <div class="footer_col">
+            <div class="footer_logo">
+              <a href="#" class="logo footer-logo-link">
+                <img src="Logo.png" alt="ClickWork" class="footer-logo-img" />
+                <span class="logo-text">Click<span>Work</span></span>
+              </a>
+            </div>
+            <p>
+              Our platform is designed to help you find the perfect job and
+              achieve your professional dreams.
+            </p>
+            <div class="footer_socials">
+              <a href="#" title="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+              <a href="#" title="Twitter/X"
+                ><i class="ri-twitter-x-line"></i
+              ></a>
+              <a href="#" title="Instagram"
+                ><i class="ri-instagram-line"></i
+              ></a>
+              <a href="#" title="Facebook"><i class="ri-facebook-fill"></i></a>
+            </div>
+          </div>
+          <div class="footer_col">
+            <h4>Quick Links</h4>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#job">Jobs</a></li>
+            <li><a href="#client">Testimonials</a></li>
+            <li><a href="#service">Services</a></li>
+          </div>
+          <div class="footer_col">
+            <h4>Contact Us</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="tel:+233548311127"
+                  ><span><i class="ri-phone-fill"></i>+233 54 831 1127</span></a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><span
+                    ><i class="ri-map-pin-2-fill"></i>12 Kwame Nkrumah Street,
+                    Osu, Accra, Ghana</span
+                  ></a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer_bar">
+            Copyright &copy; 2026 Capstone Project. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div
+      id="register-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'register-modal')"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('register-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="modal-steps-indicator">
+          <div class="step-dot active" id="dot-1"></div>
+          <div class="step-line"></div>
+          <div class="step-dot" id="dot-2"></div>
+          <div class="step-line"></div>
+          <div class="step-dot" id="dot-3"></div>
+        </div>
+
+        <div class="modal-step" id="step-1">
+          <h2 class="modal-title">Create Your Account</h2>
+          <p class="modal-subtitle">Let's start with your personal details</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="reg-firstname" placeholder="e.g. Kwame" />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="reg-lastname" placeholder="e.g. Mensah" />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input
+                type="email"
+                id="reg-email"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="reg-phone" placeholder="+233 XX XXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" id="reg-dob" />
+            </div>
+            <div class="form-group">
+              <label>Location / City</label>
+              <input
+                type="text"
+                id="reg-location"
+                placeholder="e.g. Accra, Ghana"
+              />
+            </div>
+            <div class="form-group full-width">
+              <label>Upload Your CV / Resume (Optional)</label>
+              <div class="file-upload-wrapper">
+                <label for="reg-cv" class="file-upload-label">
+                  <i class="ri-upload-cloud-line"></i>
+                  <span>Click to upload your CV</span>
+                  <span class="file-types">PDF, DOC, or DOCX (Max 5MB)</span>
+                </label>
+                <input
+                  type="file"
+                  id="reg-cv"
+                  class="file-upload-input"
+                  accept=".pdf,.doc,.docx"
+                  onchange="handleCvUpload(this)"
+                />
+                <div
+                  id="cv-preview"
+                  class="file-upload-preview"
+                  style="display: none"
+                >
+                  <i class="ri-file-paper-line"></i>
+                  <span class="file-name" id="cv-file-name"></span>
+                  <button
+                    type="button"
+                    class="remove-file"
+                    onclick="removeCv(event)"
+                  >
+                    <i class="ri-close-line"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn modal-next-btn" onclick="nextStep(2)">
+            Continue <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+
+        <div class="modal-step hidden" id="step-2">
+          <h2 class="modal-title">Your Education</h2>
+          <p class="modal-subtitle">Tell us about your academic background</p>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>Highest Level of Education *</label>
+              <select id="reg-education">
+                <option value="">Select level</option>
+                <option value="shs">Senior High School (SHS)</option>
+                <option value="diploma">Diploma / HND</option>
+                <option value="bachelors">Bachelor's Degree</option>
+                <option value="masters">Master's Degree</option>
+                <option value="phd">PhD</option>
+                <option value="vocational">Vocational / Technical</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>School / University Name</label>
+              <input
+                type="text"
+                id="reg-school"
+                placeholder="e.g. Kwame Nkrumah University Of Science and Technology"
+              />
+            </div>
+            <div class="form-group full-width">
+              <label>Programme / Course of Study *</label>
+              <input
+                type="text"
+                id="reg-course"
+                placeholder="e.g. Computer Science, Business Admin, Nursing..."
+              />
+            </div>
+            <div class="form-group">
+              <label>Year of Graduation</label>
+              <input
+                type="number"
+                id="reg-gradyear"
+                placeholder="e.g. 2024"
+                min="1990"
+                max="2030"
+              />
+            </div>
+            <div class="form-group">
+              <label>Grade / Class</label>
+              <select id="reg-grade">
+                <option value="">Select grade</option>
+                <option value="first">First Class / Distinction</option>
+                <option value="second-upper">Second Class Upper</option>
+                <option value="second-lower">Second Class Lower</option>
+                <option value="third">Third Class / Pass</option>
+                <option value="na">Not Applicable</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>Additional Certifications / Short Courses</label>
+              <input
+                type="text"
+                id="reg-certs"
+                placeholder="e.g. Google Analytics, AWS Cloud, Graphic Design..."
+              />
+            </div>
+          </div>
+          <div class="modal-btn-row">
+            <button class="btn btn-ghost" onclick="nextStep(1)">
+              <i class="ri-arrow-left-line"></i> Back
+            </button>
+            <button class="btn modal-next-btn" onclick="nextStep(3)">
+              Continue <i class="ri-arrow-right-line"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-step hidden" id="step-3">
+          <h2 class="modal-title">Skills & Preferences</h2>
+          <p class="modal-subtitle">
+            Help us match you to the best opportunities
+          </p>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>Your Key Skills *</label>
+              <input
+                type="text"
+                id="reg-skills"
+                placeholder="e.g. Python, Excel, Public Speaking, Photoshop..."
+              />
+              <small>Separate each skill with a comma</small>
+            </div>
+            <div class="form-group full-width">
+              <label>Preferred Job Category *</label>
+              <select id="reg-category">
+                <option value="">Select category</option>
+                <option value="Technology">Technology / IT</option>
+                <option value="Design">Design / Creative</option>
+                <option value="Marketing">Marketing / Communications</option>
+                <option value="Finance">Finance / Accounting</option>
+                <option value="Sales">Sales / Business Development</option>
+                <option value="Admin">Admin / Management</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Health">Health / Medical</option>
+                <option value="Education">Education / Teaching</option>
+                <option value="Logistics">Logistics / Supply Chain</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Job Type Preference</label>
+              <select id="reg-jobtype">
+                <option value="any">Any</option>
+                <option value="full-time">Full Time</option>
+                <option value="part-time">Part Time</option>
+                <option value="internship">Internship</option>
+                <option value="remote">Remote</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <select id="reg-experience">
+                <option value="0">Fresh Graduate / No Experience</option>
+                <option value="1">Less than 1 year</option>
+                <option value="2">1–2 years</option>
+                <option value="4">3–5 years</option>
+                <option value="6">6+ years</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label>Brief Bio / About You</label>
+              <textarea
+                id="reg-bio"
+                placeholder="Tell employers a little about yourself, your goals, and what you bring to the table..."
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-btn-row">
+            <button class="btn btn-ghost" onclick="nextStep(2)">
+              <i class="ri-arrow-left-line"></i> Back
+            </button>
+            <button class="btn modal-next-btn" onclick="completeRegistration()">
+              Register <i class="ri-check-line"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-step hidden" id="step-success">
+          <div class="success-screen">
+            <div class="success-icon">
+              <i class="ri-checkbox-circle-fill"></i>
+            </div>
+            <h2>You're In!</h2>
+            <p>
+              Welcome to ClickWork! Your profile has been created. We've matched
+              you with opportunities based on your background.
+            </p>
+            <div class="success-btns">
+              <button
+                class="btn"
+                onclick="
+                  closeModal('register-modal');
+                  openPage('browse-jobs-page');
+                "
+              >
+                Browse Jobs <i class="ri-briefcase-line"></i>
+              </button>
+              <button
+                class="btn btn-outline"
+                onclick="
+                  closeModal('register-modal');
+                  openCareerPath();
+                "
+              >
+                View Career Path <i class="ri-road-map-line"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="browse-jobs-page" class="fullpage hidden">
+      <div class="page-nav">
+        <a
+          href="#"
+          class="logo page-nav-logo"
+          onclick="closePage('browse-jobs-page')"
+        >
+          <img src="Logo.png" alt="CW" class="page-nav-logo-img" />
+          <span class="logo-text">Click<span>Work</span></span>
+        </a>
+        <div class="page-nav-right">
+          <button
+            class="btn btn-ghost btn-sm"
+            onclick="openModal('salary-modal')"
+          >
+            <i class="ri-calculator-line"></i> Salary Calc
+          </button>
+          <button
+            class="btn btn-ghost btn-sm"
+            onclick="openPage('saved-jobs-page')"
+          >
+            <i class="ri-bookmark-line"></i> Saved
+            <span id="saved-count-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button
+            class="btn btn-ghost btn-sm"
+            onclick="openPage('tracker-page')"
+          >
+            <i class="ri-list-check"></i> Applications
+            <span id="app-count-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button
+            class="btn btn-ghost page-back-btn"
+            onclick="closePage('browse-jobs-page')"
+          >
+            <i class="ri-arrow-left-line"></i> Back
+          </button>
+        </div>
+      </div>
+      <div class="page-hero">
+        <h1>Browse <span>All Jobs</span></h1>
+        <p>
+          Explore thousands of opportunities matched to your skills and goals
+        </p>
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <i class="ri-search-line"></i>
+            <input
+              type="text"
+              id="job-search-input"
+              placeholder="Search job title, company, or keyword..."
+              oninput="filterJobs()"
+            />
+          </div>
+          <select id="job-category-filter" onchange="filterJobs()">
+            <option value="">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Finance">Finance</option>
+            <option value="Sales">Sales</option>
+            <option value="Admin">Admin</option>
+            <option value="Logistics">Logistics</option>
+          </select>
+          <select id="job-type-filter" onchange="filterJobs()">
+            <option value="">All Types</option>
+            <option value="Full Time">Full Time</option>
+            <option value="Part Time">Part Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+          </select>
+          <label class="remote-toggle-wrap" title="Remote jobs only">
+            <input
+              type="checkbox"
+              id="remote-only-toggle"
+              onchange="filterJobs()"
+            />
+            <span class="remote-toggle"
+              ><i class="ri-wifi-line"></i> Remote Only</span
+            >
+          </label>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="jobs-results-header">
+          <span id="jobs-count">Showing all jobs</span>
+          <div class="sort-wrap">
+            <label>Sort by:</label>
+            <select id="jobs-sort" onchange="filterJobs()">
+              <option value="newest">Newest</option>
+              <option value="salary-high">Salary: High to Low</option>
+              <option value="salary-low">Salary: Low to High</option>
+              <option value="match">Best Match</option>
+            </select>
+          </div>
+        </div>
+        <div class="jobs-grid" id="jobs-grid"></div>
+      </div>
+    </div>
+
+    <div id="career-path-page" class="fullpage hidden">
+      <div class="page-nav">
+        <a
+          href="#"
+          class="logo page-nav-logo"
+          onclick="closePage('career-path-page')"
+        >
+          <img src="Logo.png" alt="CW" class="page-nav-logo-img" />
+          <span class="logo-text">Click<span>Work</span></span>
+        </a>
+        <button
+          class="btn btn-ghost page-back-btn"
+          onclick="closePage('career-path-page')"
+        >
+          <i class="ri-arrow-left-line"></i> Back to Home
+        </button>
+        <button
+          class="btn btn-ghost btn-sm"
+          onclick="
+            openModal('quiz-modal');
+            startQuiz();
+          "
+        >
+          <i class="ri-questionnaire-line"></i> Career Quiz
+        </button>
+      </div>
+      <div id="career-not-registered" class="career-empty">
+        <div class="career-empty-icon"><i class="ri-road-map-line"></i></div>
+        <h2>Discover Your Career Path</h2>
+        <p>
+          Register or log in to get a personalised career roadmap based on your
+          education, skills, and preferences.
+        </p>
+      </div>
+      <div id="career-content" class="hidden">
+        <div class="page-hero">
+          <h1>Your <span>Career Path</span></h1>
+          <p id="career-greeting">
+            Here's what we recommend based on your profile
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="career-profile-card" id="career-profile-card"></div>
+          <div class="career-section">
+            <h3><i class="ri-route-line"></i> Your Career Roadmap</h3>
+            <div class="roadmap-container" id="career-roadmap"></div>
+          </div>
+          <div class="career-section">
+            <h3><i class="ri-map-line"></i> Recommended Career Paths</h3>
+            <div class="career-paths-grid" id="career-paths-grid"></div>
+          </div>
+          <div class="career-section">
+            <h3><i class="ri-lightbulb-line"></i> Skills to Build</h3>
+            <div class="skills-to-build" id="skills-to-build"></div>
+          </div>
+          <div class="career-section">
+            <h3><i class="ri-book-open-line"></i> Learning Resources</h3>
+            <div class="resources-grid" id="learning-resources"></div>
+          </div>
+          <div class="career-section">
+            <h3><i class="ri-briefcase-line"></i> Jobs Matched For You</h3>
+            <div class="jobs-grid" id="matched-jobs-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="job-detail-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'job-detail-modal')"
+    >
+      <div class="modal-box modal-wide">
+        <button class="modal-close" onclick="closeModal('job-detail-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <div id="job-detail-content"></div>
+      </div>
+    </div>
+
+    <div
+      id="profile-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'profile-modal')"
+    >
+      <div class="modal-box modal-wide">
+        <button class="modal-close" onclick="closeModal('profile-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <div id="profile-modal-content"></div>
+      </div>
+    </div>
+
+    <div
+      id="salary-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'salary-modal')"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('salary-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <h2 class="modal-title">
+          <i
+            class="ri-money-dollar-circle-line"
+            style="color: var(--primary-color)"
+          ></i>
+          Salary Calculator
+        </h2>
+        <p class="modal-subtitle">
+          Estimate your market value based on your role, experience and location
+        </p>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Job Category</label>
+            <select id="sal-category">
+              <option value="Technology">Technology / IT</option>
+              <option value="Design">Design / Creative</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Finance">Finance</option>
+              <option value="Sales">Sales</option>
+              <option value="Admin">Admin / Management</option>
+              <option value="Logistics">Logistics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Years of Experience</label>
+            <select id="sal-experience">
+              <option value="0">No Experience</option>
+              <option value="1">Less than 1 year</option>
+              <option value="2">1–2 years</option>
+              <option value="4">3–5 years</option>
+              <option value="6">6+ years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <select id="sal-location">
+              <option value="gh">Ghana</option>
+              <option value="us">USA</option>
+              <option value="uk">UK</option>
+              <option value="ae">UAE / Dubai</option>
+              <option value="de">Germany</option>
+              <option value="remote">Remote (Global)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn modal-next-btn" onclick="calculateSalary()">
+          Calculate My Salary <i class="ri-calculator-line"></i>
+        </button>
+        <div id="salary-result" style="display: none; margin-top: 1.5rem"></div>
+      </div>
+    </div>
+
+    <div
+      id="quiz-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'quiz-modal')"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('quiz-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <div id="quiz-content"></div>
+      </div>
+    </div>
+
+    <div
+      id="company-modal"
+      class="modal-overlay"
+      onclick="closeModalOutside(event, 'company-modal')"
+    >
+      <div class="modal-box modal-wide">
+        <button class="modal-close" onclick="closeModal('company-modal')">
+          <i class="ri-close-line"></i>
+        </button>
+        <div id="company-modal-content"></div>
+      </div>
+    </div>
+
+    <div id="saved-jobs-page" class="fullpage hidden">
+      <div class="page-nav">
+        <a
+          href="#"
+          class="logo page-nav-logo"
+          onclick="closePage('saved-jobs-page')"
+        >
+          <img src="Logo.png" alt="CW" class="page-nav-logo-img" />
+          <span class="logo-text">Click<span>Work</span></span>
+        </a>
+        <button
+          class="btn btn-ghost page-back-btn"
+          onclick="closePage('saved-jobs-page')"
+        >
+          <i class="ri-arrow-left-line"></i> Back
+        </button>
+      </div>
+      <div class="page-hero">
+        <h1>
+          <i class="ri-bookmark-fill" style="color: var(--primary-color)"></i>
+          Saved <span>Jobs</span>
+        </h1>
+        <p>Your bookmarked jobs — all in one place</p>
+      </div>
+      <div class="page-content">
+        <div class="jobs-grid" id="saved-jobs-grid"></div>
+      </div>
+    </div>
+
+    <div id="tracker-page" class="fullpage hidden">
+      <div class="page-nav">
+        <a
+          href="#"
+          class="logo page-nav-logo"
+          onclick="closePage('tracker-page')"
+        >
+          <img src="Logo.png" alt="CW" class="page-nav-logo-img" />
+          <span class="logo-text">Click<span>Work</span></span>
+        </a>
+        <button
+          class="btn btn-ghost page-back-btn"
+          onclick="closePage('tracker-page')"
+        >
+          <i class="ri-arrow-left-line"></i> Back
+        </button>
+      </div>
+      <div class="page-hero">
+        <h1>My <span>Applications</span></h1>
+        <p>Track the status of every job you've applied to</p>
+      </div>
+      <div class="page-content">
+        <div class="tracker-summary" id="tracker-summary"></div>
+        <div class="tracker-board" id="tracker-board"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
